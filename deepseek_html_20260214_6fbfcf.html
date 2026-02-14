@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Architect · portfolio upload</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b1a2e 0%, #0e2a3a 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #e3f0fd;
+        }
+
+        /* main card – cloud native palette */
+        .portfolio-upload-card {
+            max-width: 880px;
+            width: 100%;
+            background: rgba(18, 30, 41, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(78, 138, 196, 0.25);
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 255, 255, 0.1) inset;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* header area with cloud architect identity */
+        .card-header {
+            padding: 2rem 2.5rem 1.5rem 2.5rem;
+            border-bottom: 1px dashed #2e4b62;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+
+        .title-section h1 {
+            font-weight: 500;
+            font-size: 2.2rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #c0e0ff, #9bc7f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .title-section h1 i {
+            background: #1c3f5a;
+            padding: 12px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: #8ecafc;
+            -webkit-text-fill-color: #8ecafc;
+            box-shadow: 0 8px 18px rgba(0,30,50,0.7);
+        }
+
+        .badge-cloud {
+            background: #133044;
+            border-radius: 60px;
+            padding: 0.5rem 1.4rem;
+            font-size: 0.9rem;
+            font-weight: 400;
+            border: 1px solid #2b688b;
+            color: #b3defa;
+            box-shadow: 0 4px 12px rgba(0,20,40,0.9);
+        }
+
+        .badge-cloud i {
+            margin-right: 8px;
+            color: #66c0f0;
+        }
+
+        /* upload panel — main interactive area */
+        .upload-area {
+            padding: 2rem 2.5rem;
+        }
+
+        .drop-zone {
+            background: #102433;
+            border: 2px dashed #2d607c;
+            border-radius: 42px;
+            padding: 2.8rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, transform 0.1s;
+            margin-bottom: 2rem;
+            box-shadow: inset 0 5px 10px rgba(0, 10, 20, 0.7);
+        }
+
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: #42b0ff;
+            background: #0e1f33;
+            box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.2), inset 0 5px 12px #0a1825;
+        }
+
+        .drop-zone i {
+            font-size: 4rem;
+            color: #4799d1;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            text-shadow: 0 4px 12px #000814;
+        }
+
+        .drop-zone h2 {
+            font-weight: 400;
+            font-size: 1.8rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .drop-zone p {
+            color: #a5c9e9;
+            font-size: 1.1rem;
+        }
+
+        .file-info {
+            font-size: 0.95rem;
+            margin-top: 0.8rem;
+            background: #0b1d2c;
+            display: inline-block;
+            padding: 0.3rem 1.4rem;
+            border-radius: 30px;
+            border: 1px solid #275979;
+            color: #c2defa;
+        }
+
+        .file-info i {
+            margin-right: 6px;
+        }
+
+        /* selected file list / preview */
+        .file-list-container {
+            background: #0f2637;
+            border-radius: 2rem;
+            padding: 1.7rem 1.8rem;
+            margin-top: 1rem;
+            border: 1px solid #264e69;
+            box-shadow: 0 10px 20px -5px #030b12;
+        }
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            font-weight: 300;
+            color: #b8d8fc;
+        }
+
+        .list-header span i {
+            color: #59b0f0;
+            margin-right: 0.4rem;
+        }
+
+        .clear-btn {
+            background: transparent;
+            border: 1px solid #397699;
+            color: #b3dafc;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .clear-btn:hover {
+            background: #1d4968;
+            color: white;
+            border-color: #6ab0f0;
+        }
+
+        #fileList {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        #fileList li {
+            background: #0e1e2e;
+            border-radius: 40px;
+            padding: 0.7rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border: 1px solid #274f69;
+            box-shadow: 0 2px 6px #030e16;
+        }
+
+        #fileList i {
+            color: #72b8f0;
+            width: 1.8rem;
+            text-align: center;
+        }
+
+        .file-details {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .file-name {
+            font-weight: 400;
+            word-break: break-word;
+            max-width: 280px;
+            color: #e1f0fe;
+        }
+
+        .file-size {
+            font-size: 0.8rem;
+            background: #183e55;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            border: 1px solid #38779e;
+            color: #c4e2ff;
+        }
+
+        .remove-file {
+            background: none;
+            border: none;
+            color: #adcbe9;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0 0.2rem;
+            transition: 0.1s;
+        }
+
+        .remove-file:hover {
+            color: #ff9580;
+            transform: scale(1.1);
+        }
+
+        /* action buttons */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: #1b4c6e;
+            border: none;
+            border-radius: 60px;
+            padding: 1rem 2.8rem;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #f0f9ff;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 20px #08212e;
+            border: 1px solid #3f8fc9;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .btn-primary:hover {
+            background: #216a93;
+            border-color: #79c4ff;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px #041b29;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #3c799b;
+            border-radius: 60px;
+            padding: 0.9rem 2rem;
+            color: #cbe6fe;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background: #193f58;
+            border-color: #6ab3f0;
+            color: white;
+        }
+
+        /* GitHub section */
+        .github-hint {
+            margin-top: 2rem;
+            padding: 1.2rem 2.5rem 2rem 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #21485f;
+            color: #b5d5f0;
+        }
+
+        .github-mark {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+        }
+
+        .github-mark i {
+            font-size: 2rem;
+            color: #f0f0f0;
+        }
+
+        .mock-url {
+            background: #0a1f2d;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            border: 1px solid #2d688b;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: #a0cfee;
+        }
+
+        .mock-url i {
+            margin-right: 8px;
+            color: #39a7f0;
+        }
+
+        /* scroll etc */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0d2637;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #326482;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-upload-card">
+        <!-- HEADER: cloud architect identity -->
+        <div class="card-header">
+            <div class="title-section">
+                <h1>
+                    <i class="fas fa-cloud-upload-alt"></i> 
+                    cloud_architect/portfolio
+                </h1>
+            </div>
+            <div class="badge-cloud">
+                <i class="fas fa-diagram-project"></i> infrastructure · iac · aws/azure/gcp
+            </div>
+        </div>
+
+        <!-- MAIN UPLOAD AREA -->
+        <div class="upload-area">
+            <!-- drag & drop zone -->
+            <div class="drop-zone" id="dropZone">
+                <i class="fas fa-cloud-arrow-up"></i>
+                <h2>Drag & drop architecture artifacts</h2>
+                <p>JSON, YAML, Terraform, draw.io, PDF, or any cloud design</p>
+                <input type="file" id="fileInput" multiple hidden accept="*/*" />
+                <div class="file-info" id="clickHint">
+                    <i class="fas fa-folder-open"></i> or click to browse
+                </div>
+            </div>
+
+            <!-- file list container -->
+            <div class="file-list-container" id="fileListContainer" style="display: none;">
+                <div class="list-header">
+                    <span><i class="fas fa-paperclip"></i> selected artifacts</span>
+                    <button class="clear-btn" id="clearAllBtn"><i class="fas fa-trash-alt"></i> clear all</button>
+                </div>
+                <ul id="fileList"></ul>
+            </div>
+
+            <!-- action buttons -->
+            <div class="action-buttons">
+                <button class="btn-outline" id="mockUploadBtn"><i class="fas fa-code-branch"></i> stage to cloud</button>
+                <button class="btn-primary" id="uploadBtn"><i class="fas fa-cloud-upload-alt"></i> upload portfolio</button>
+            </div>
+        </div>
+
+        <!-- github / cloud sync footer -->
+        <div class="github-hint">
+            <div class="github-mark">
+                <i class="fab fa-github"></i> <span>github.com/your-portfolio/cloud-architect</span>
+            </div>
+            <div class="mock-url">
+                <i class="fas fa-link"></i> s3://portfolio-assets/architect/
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // DOM elements
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('fileInput');
+            const fileListEl = document.getElementById('fileList');
+            const fileListContainer = document.getElementById('fileListContainer');
+            const clearAllBtn = document.getElementById('clearAllBtn');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const mockUploadBtn = document.getElementById('mockUploadBtn');
+
+            // internal array of files (store name, size, and reference)
+            let selectedFiles = [];   // each entry: { file: File, id: timestamp }
+
+            // helper: format bytes
+            function formatBytes(bytes, decimals = 1) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const dm = decimals < 0 ? 0 : decimals;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+            }
+
+            // render file list from selectedFiles
+            function renderFileList() {
+                fileListEl.innerHTML = '';
+                if (selectedFiles.length === 0) {
+                    fileListContainer.style.display = 'none';
+                    return;
+                }
+
+                fileListContainer.style.display = 'block';
+                selectedFiles.forEach((item, index) => {
+                    const file = item.file;
+                    const li = document.createElement('li');
+
+                    // icon based on extension (basic)
+                    const ext = file.name.split('.').pop().toLowerCase();
+                    let iconClass = 'fa-file-code';
+                    if (ext === 'pdf') iconClass = 'fa-file-pdf';
+                    else if (ext === 'json') iconClass = 'fa-file-code';
+                    else if (ext === 'yaml' || ext === 'yml') iconClass = 'fa-file-lines';
+                    else if (ext === 'tf' || ext === 'tfvars') iconClass = 'fa-file-lines';
+                    else if (['jpg', 'png', 'svg', 'drawio'].includes(ext)) iconClass = 'fa-file-image';
+                    else if (ext === 'zip' || ext === 'tgz' || ext === 'gz') iconClass = 'fa-file-zipper';
+                    
+                    li.innerHTML = `
+                        <i class="fas ${iconClass}"></i>
+                        <div class="file-details">
+                            <span class="file-name">${file.name}</span>
+                            <span class="file-size">${formatBytes(file.size)}</span>
+                        </div>
+                        <button class="remove-file" data-index="${index}" title="remove"><i class="fas fa-times-circle"></i></button>
+                    `;
+                    fileListEl.appendChild(li);
+                });
+
+                // attach remove event to each remove button
+                document.querySelectorAll('.remove-file').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const idx = btn.getAttribute('data-index');
+                        if (idx !== null) {
+                            removeFileByIndex(parseInt(idx));
+                        }
+                    });
+                });
+            }
+
+            // remove file by index
+            function removeFileByIndex(index) {
+                if (index >= 0 && index < selectedFiles.length) {
+                    selectedFiles.splice(index, 1);
+                    renderFileList();
+                }
+                // reset file input value if no files left (optional)
+                if (selectedFiles.length === 0) {
+                    fileInput.value = '';
+                }
+            }
+
+            // clear all files
+            function clearAllFiles() {
+                selectedFiles = [];
+                renderFileList();
+                fileInput.value = '';
+            }
+
+            // process new files (from input or drop)
+            function handleFiles(files) {
+                if (!files || files.length === 0) return;
+
+                // convert FileList to array and push to selectedFiles (avoid duplicates by name? we allow duplicates)
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    // optional: limit file size warning? but it's a demo: we just store.
+                    selectedFiles.push({
+                        file: file,
+                        id: Date.now() + i + Math.random()
+                    });
+                }
+                renderFileList();
+            }
+
+            // ---------- EVENT LISTENERS ----------
+            // click on dropzone triggers file input
+            dropZone.addEventListener('click', (e) => {
+                // prevent if clicked on inner hint? but we want whole zone to open
+                fileInput.click();
+            });
+
+            // file input change
+            fileInput.addEventListener('change', (e) => {
+                handleFiles(e.target.files);
+                fileInput.value = ''; // allows re-selecting same file later if needed
+            });
+
+            // drag and drop events
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('dragover');
+            });
+
+            dropZone.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('dragover');
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('dragover');
+                const droppedFiles = e.dataTransfer.files;
+                if (droppedFiles.length > 0) {
+                    handleFiles(droppedFiles);
+                }
+            });
+
+            // clear all button
+            clearAllBtn.addEventListener('click', () => {
+                clearAllFiles();
+            });
+
+            // UPLOAD BUTTON: simulate portfolio upload to cloud / github
+            uploadBtn.addEventListener('click', () => {
+                if (selectedFiles.length === 0) {
+                    alert('☁️ No artifacts selected. Please add cloud architecture files.');
+                    return;
+                }
+                const fileNames = selectedFiles.map(f => f.file.name).join(', ');
+                // simulate upload log – in a real portfolio you'd send to github or S3
+                alert(`✅ Portfolio upload (simulated) \nFiles staged for cloud: ${selectedFiles.length} artifact(s).\n\n${fileNames}\n\n(Your files are ready to be pushed to GitHub as a cloud architect showcase.)`);
+                // you could also console.log the files
+                console.log('Uploaded portfolio artifacts:', selectedFiles.map(f => f.file));
+            });
+
+            // mock upload button: simulate staging to cloud (like S3 / GitHub release)
+            mockUploadBtn.addEventListener('click', () => {
+                if (selectedFiles.length === 0) {
+                    alert('📁 No files to stage. Drop your infrastructure diagrams first.');
+                    return;
+                }
+                alert(`☁️ Staged to cloud bucket: gs://architect-portfolio/${selectedFiles.length} objects\n(Simulated: ready for IaC deployment)`);
+            });
+
+            // optional: prevent default drag on window
+            window.addEventListener('dragover', (e) => e.preventDefault());
+            window.addEventListener('drop', (e) => e.preventDefault());
+
+            // init empty state
+            renderFileList();
+        })();
+    </script>
+    <!-- small note to ensure accessibility -->
+    <noscript>Enable JavaScript for cloud upload interaction</noscript>
+</body>
+</html>
